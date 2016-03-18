@@ -7,7 +7,7 @@ In my case I'm using Fedberry last version (Fedora-23-remix-rpi2-minimal-1.raw.x
 You can see which is your kernel version by typing:
 `uname -r`
 
-1. First thing you had to do is download all the sources from:
+1) First thing you had to do is download all the sources from:
 http://download.fedberry.org/releases/23/packages/stable/SRPMS/
 
 > [   ]	bcm283x-firmware-20151223-1.1efc1ec.fc23.src.rpm	23-Dec-2015 12:48	11M	 
@@ -21,18 +21,18 @@ http://download.fedberry.org/releases/23/packages/stable/SRPMS/
 
 
 *All the steps below are in the Fedora's wiki (reference [1])*
-2. Install all dependencies to the kernel source:
+2) Install all dependencies to the kernel source:
 `su -c 'dnf builddep kernel-4.2.8-401.9bc62df.bcm2709.fc23.src.rpm'`
 
 If you get this error "Error: public key not available, add '--nogpgcheck' option to ignore package sign", try to install the development tools:
 `dnf groupinstall "Development Tools"`
 
-3. Install the kernel source:
+3) Install the kernel source:
 `rpm -Uvh kernel-4.2.8-401.9bc62df.bcm2709.fc23.src.rpm`
 
 If you are using root the RPM contents will be into "/root/rpmbuild". If another user the contents should be in "/home/{user}/rpmbuild".
 
-4. Prepare the kernel source tree:
+4) Prepare the kernel source tree:
 `cd /root/rpmbuild/SPECS/`
 `rpmbuild -bp --target=$(uname -m) kernel.spec`
 
@@ -44,10 +44,10 @@ In my case I found the "rpm-build.armv7hl" package and then installed it:
 
 If you want to apply any patch to the kernel source check out the link in reference [1].
 
-5. Now let's build the kernel, check if /usr/sbin is in you PATH:
+5) Now let's build the kernel, check if /usr/sbin is in you PATH:
 `export PATH=/usr/sbin:$PATH`
 
-6. And then build all your kernel flavors:
+6) And then build all your kernel flavors:
 `rpmbuild -bb --target=`uname -m` kernel.spec`
 
 For more options see the reference [1]
