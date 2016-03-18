@@ -52,9 +52,41 @@ If you want to apply any patch to the kernel source check out the link in refere
 
 For more options see the reference [1]
 
-7. Install the new kernel:
-`su -c "rpm -ivh $HOME/rpmbuild/RPMS/<arch>/kernel-<version>.<arch>.rpm"`
+7) Install the new kernel:
+`cd /root/rpmbuild/RPMS/armv7l`
+`su -c "rpm -ivh kernel-4.2.8-401.9bc62df.bcm2709.fc23.armv7l.rpm"`
 
+If you get any error about the dependencies you can add after the --requires flag or if you get the rpm is for another archtecture problema add the --ignorearch flag but becareful. So the command will look like:
+`su -c "rpm -ivh kernel-4.2.8-401.9bc62df.bcm2709.fc23.armv7l.rpm --requires kernel-core-4.2.8-401.9bc62df.bcm2709.fc23.armv7l.rpm kernel-modules-4.2.8-401.9bc62df.bcm2709.fc23.armv7l.rpm --ignorearch"`
+
+8) Now reboot:
+`sudo reboot`
+
+9) After reboot check your kernel version:
+`uname -r`
+
+Should shows like this:
+> 4.2.8-401.9bc62df.bcm2709.fc23.armv7l
+
+10) Now lets start to install the module, if you dont have the kernel devel then I have to install:
+`cd /root/rpmbuild/RPMS/armv7l`
+`su -c "rpm -ivh kernel-devel-4.2.8-401.9bc62df.bcm2709.fc23.armv7l.rpm"`
+
+11) The module intallation, Fedora's wiki [1] gives a simple example to do this:
+> make -C /lib/modules/`uname -r`/build M=`pwd` modules
+> make -C /lib/modules/`uname -r`/build M=`pwd` clean
+> make -C /lib/modules/`uname -r`/build M=`pwd` modules_install
+
+Where "M={you modules path}".
+
+If I have a error that the kernel build directory is not found you can check if it exists:
+cd /lib/modules/4.2.8-401.9bc62df.bcm2709.fc23.armv7l
+ls -l
+
+See that the build folder is a syslink to /usr/src/kernels/4.2.8-401.9bc62df.bcm2709.fc23.armv7l, maybe you have to update it:
+rm build
+ln -s /usr/src/kernels/4.2.8-401.9bc62df.bcm2709.fc23.armv7hl build
 
 ## Referencies
 [1] https://fedoraproject.org/wiki/Building_a_custom_kernel#Building_a_Kernel_from_the_source_RPM
+[2] 
