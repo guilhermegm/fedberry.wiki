@@ -1,0 +1,33 @@
+I wanna show how to upgrade your kernel and installing a new module.
+
+On all the steps I used the root user.
+
+In my case I'm using Fedberry last version (Fedora-23-remix-rpi2-minimal-1.raw.xz) which comes with kernel version 4.2.5-400.50acac3.bcm2709.fc23.armv7hl and I will upgrade it to 4.2.8-401.9bc62df.bcm2709.fc23.
+
+You can see which is your kernel version by typing:
+`uname -r`
+
+1. First thing you had to do is download all the sources from:
+http://download.fedberry.org/releases/23/packages/stable/SRPMS/
+
+> [   ]	bcm283x-firmware-20151223-1.1efc1ec.fc23.src.rpm	23-Dec-2015 12:48	11M	 
+> [   ]	generic-logos-17.0.1-1.fc23.src.rpm	08-Nov-2015 08:42	819K	 
+> [   ]	kernel-4.2.8-401.9bc62df.bcm2709.fc23.src.rpm	25-Jan-2016 03:08	83M	 
+> [   ]	lxqt-common-0.10.0-6.fc23.src.rpm	25-Jan-2016 03:08	3.8M	 
+> [   ]	raspberrypi-local-1.0.4-1.fc23.src.rpm	29-Nov-2015 07:12	20K	 
+> [   ]	raspberrypi-repo-0.4-1.fc23.src.rpm	19-Jan-2016 02:46	8.7K	 
+> [   ]	raspberrypi-vc-20151212-1.cfa3df1.fc23.src.rpm	13-Dec-2015 06:49	31M	 
+> [   ]	wiringpi-2.29-1.d795066.fc23.src.rpm	21-Nov-2015 07:22	99K	 
+
+
+*All the steps below are in the Fedora's wiki (reference [1])*
+2. Now you have to install all dependencies to the kernel source.
+`su -c 'dnf builddep kernel-4.2.8-401.9bc62df.bcm2709.fc23.src.rpm'`
+
+If you get this error "Error: public key not available, add '--nogpgcheck' option to ignore package sign", try to install the development tools:
+`dnf groupinstall "Development Tools"`
+
+
+
+## Referencies
+[1] https://fedoraproject.org/wiki/Building_a_custom_kernel#Building_a_Kernel_from_the_source_RPM
