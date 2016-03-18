@@ -80,12 +80,21 @@ Should shows like this:
 Where "M={you modules path}".
 
 If I have a error that the kernel build directory is not found you can check if it exists:
-cd /lib/modules/4.2.8-401.9bc62df.bcm2709.fc23.armv7l
-ls -l
+`cd /lib/modules/4.2.8-401.9bc62df.bcm2709.fc23.armv7l`
+`ls -l`
 
-See that the build folder is a syslink to /usr/src/kernels/4.2.8-401.9bc62df.bcm2709.fc23.armv7l, maybe you have to update it:
-rm build
-ln -s /usr/src/kernels/4.2.8-401.9bc62df.bcm2709.fc23.armv7hl build
+See that the build folder is a syslink to /usr/src/kernels/4.2.8-401.9bc62df.bcm2709.fc23.armv7l, if you don't have so install it:
+`cd /root/rpmbuild/RPMS/armv7l`
+`su -c "rpm -ivh kernel-devel-4.2.8-401.9bc62df.bcm2709.fc23.armv7l.rpm --ignorearch"`
+
+If says that already exists delete the old one before install:
+`dnf list installed | grep kernel-devel
+`dnf remove kernel-devel.armv7hl
+
+If you had to remove then will need to install the development tools again (or maybe if you update it will work):
+`dnf groupremove "Development Tools"
+`dnf groupinstall "Development Tools"
+ 
 
 ## Referencies
 [1] https://fedoraproject.org/wiki/Building_a_custom_kernel#Building_a_Kernel_from_the_source_RPM
