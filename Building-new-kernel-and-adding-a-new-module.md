@@ -88,12 +88,12 @@ See that the build folder is a syslink to /usr/src/kernels/4.2.8-401.9bc62df.bcm
 `su -c "rpm -ivh kernel-devel-4.2.8-401.9bc62df.bcm2709.fc23.armv7l.rpm --ignorearch"`
 
 If says that already exists delete the old one before install:
-`dnf list installed | grep kernel-devel
-`dnf remove kernel-devel.armv7hl
+`dnf list installed | grep kernel-devel`
+`dnf remove kernel-devel.armv7hl`
 
 If you had to remove then will need to install the development tools again (or maybe if you update it will work):
-`dnf groupremove "Development Tools"
-`dnf groupinstall "Development Tools"
+`dnf groupremove "Development Tools"`
+`dnf groupinstall "Development Tools"`
  
 
 ## Referencies
