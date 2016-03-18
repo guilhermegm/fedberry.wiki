@@ -21,6 +21,8 @@ http://download.fedberry.org/releases/23/packages/stable/SRPMS/
 
 
 *All the steps below are in the Fedora's wiki (reference [1])*
+
+
 2) Install all dependencies to the kernel source:
 `su -c 'dnf builddep kernel-4.2.8-401.9bc62df.bcm2709.fc23.src.rpm'`
 
