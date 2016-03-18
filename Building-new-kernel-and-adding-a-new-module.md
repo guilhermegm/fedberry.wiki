@@ -21,12 +21,39 @@ http://download.fedberry.org/releases/23/packages/stable/SRPMS/
 
 
 *All the steps below are in the Fedora's wiki (reference [1])*
-2. Now you have to install all dependencies to the kernel source.
+2. Install all dependencies to the kernel source:
 `su -c 'dnf builddep kernel-4.2.8-401.9bc62df.bcm2709.fc23.src.rpm'`
 
 If you get this error "Error: public key not available, add '--nogpgcheck' option to ignore package sign", try to install the development tools:
 `dnf groupinstall "Development Tools"`
 
+3. Install the kernel source:
+`rpm -Uvh kernel-4.2.8-401.9bc62df.bcm2709.fc23.src.rpm`
+
+If you are using root the RPM contents will be into "/root/rpmbuild". If another user the contents should be in "/home/{user}/rpmbuild".
+
+4. Prepare the kernel source tree:
+`cd /root/rpmbuild/SPECS/`
+`rpmbuild -bp --target=$(uname -m) kernel.spec`
+
+If you don't have rpmbuild installed you can find it by typing:
+`dnf list | grep rpm-build`
+
+In my case I found the "rpm-build.armv7hl" package and then installed it:
+`dnf install rpm-build.armv7hl`
+
+If you want to apply any patch to the kernel source check out the link in reference [1].
+
+5. Now let's build the kernel, check if /usr/sbin is in you PATH:
+`export PATH=/usr/sbin:$PATH`
+
+6. And then build all your kernel flavors:
+`rpmbuild -bb --target=`uname -m` kernel.spec`
+
+For more options see the reference [1]
+
+7. Install the new kernel:
+`su -c "rpm -ivh $HOME/rpmbuild/RPMS/<arch>/kernel-<version>.<arch>.rpm"`
 
 
 ## Referencies
